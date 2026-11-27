@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chúc mừng 8/3 • Friends With Badminton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&family=Lobster&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ MÀU CHỦ ĐẠO - sửa ở đây là đổi cả web ============ */
+  :root{
+    --red:#e4374b;
+    --red-dark:#b81d33;
+    --pink:#ff8fb1;
+    --pink-light:#ffd6e3;
+    --pink-bg:#fff0f5;
+    --cream:#fff8f2;
+    --text:#7a1f33;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Quicksand',sans-serif;
+    color:var(--text);
+    min-height:100vh;
+    background:
+      linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px) 0 0/34px 34px,
+      linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 0/34px 34px,
+      linear-gradient(135deg,#ffd0dd 0%,#ffe6ec 35%,#ffc1cf 65%,#ffb3c2 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    padding-bottom:230px; /* chừa chỗ cho đĩa than */
+  }
+
+  /* ============ TIM RƠI ============ */
+  #hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .heart{position:absolute;top:-40px;animation:fall linear infinite;opacity:.7}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+  /* ============ HERO ============ */
+  header{position:relative;z-index:1;text-align:center;padding:50px 20px 20px}
+  .torn{
+    display:inline-block;background:var(--cream);padding:18px 34px;
+    transform:rotate(-2deg);
+    box-shadow:0 8px 20px rgba(228,55,75,.25);
+    clip-path:polygon(0 6%,5% 0,12% 5%,20% 0,30% 5%,42% 0,55% 5%,68% 0,80% 5%,92% 0,100% 6%,100% 94%,94% 100%,84% 95%,72% 100%,58% 95%,45% 100%,30% 95%,18% 100%,8% 95%,0 100%);
+  }
+  .torn h1{
+    font-family:'Pacifico',cursive;font-weight:400;font-size:clamp(34px,7vw,64px);
+    background:linear-gradient(90deg,var(--red),var(--pink),var(--red));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    line-height:1.2;
+  }
+  .sub{margin-top:18px;font-weight:700;font-size:clamp(16px,2.6vw,22px);color:var(--red-dark)}
+  .sub b{color:var(--red)}
+  .tagline{margin-top:6px;font-size:15px;opacity:.85}
+
+  /* ============ 3 NÚT TEAM ============ */
+  .tabs{
+    position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;
+    gap:16px;margin:30px auto 10px;padding:0 16px;
+  }
+  .tab{
+    border:none;cursor:pointer;font-family:'Lobster',cursive;font-size:24px;
+    padding:14px 30px;border-radius:999px;color:#fff;
+    background:linear-gradient(135deg,var(--red),var(--pink));
+    box-shadow:0 6px 0 var(--red-dark),0 10px 20px rgba(228,55,75,.3);
+    transition:.2s;
+  }
+  .tab:nth-child(even){background:linear-gradient(135deg,var(--pink),var(--red))}
+  .tab:hover{transform:translateY(-3px)}
+  .tab.active{transform:translateY(4px);box-shadow:0 2px 0 var(--red-dark);outline:4px solid #fff}
+  .hint{text-align:center;position:relative;z-index:1;font-size:14px;opacity:.8;margin-bottom:10px}
+
+  /* ============ KHUNG THÀNH VIÊN ============ */
+  .section{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:10px 16px 40px;display:none}
+  .section.show{display:block;animation:pop .5s}
+  @keyframes pop{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .team-title{text-align:center;font-family:'Pacifico',cursive;font-size:32px;color:var(--red);margin:14px 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,300px));gap:28px;justify-content:center}
+  .empty{text-align:center;font-size:18px;padding:40px;background:rgba(255,255,255,.6);border-radius:20px;border:3px dashed var(--pink)}
+
+  .card{
+    position:relative;aspect-ratio:384/600;border-radius:6px;overflow:hidden;
+    background:
+      linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px) 0 0/26px 26px,
+      linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px) 0 0/26px 26px,
+      linear-gradient(160deg,#ffd9c9,#ffc4d4 50%,#ffb0c6);
+    box-shadow:0 14px 30px rgba(184,29,51,.3);
+    transition:.3s;
+  }
+  .card:hover{transform:translateY(-8px) rotate(-1deg)}
+  .card .role{
+    position:absolute;top:0;left:0;right:0;z-index:3;padding:16px 14px 26px;
+    background:var(--cream);text-align:center;
+    font-family:'Lobster',cursive;font-size:30px;line-height:1;letter-spacing:1px;
+    color:var(--red);text-transform:uppercase;
+    clip-path:polygon(0 0,100% 0,100% 80%,92% 92%,80% 80%,68% 94%,55% 82%,42% 94%,30% 82%,18% 94%,8% 82%,0 92%);
+  }
+  .card .photo{position:absolute;left:0;right:0;top:48px;bottom:84px;z-index:1;display:flex;justify-content:center;align-items:flex-end}
+  .card .photo img{height:100%;width:100%;object-fit:cover;object-position:top center;
+    -webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+  .card .ph{
+    display:none;width:70%;height:70%;border-radius:50%;margin-bottom:20px;
+    background:linear-gradient(135deg,var(--red),var(--pink));color:#fff;
+    align-items:center;justify-content:center;font-family:'Pacifico';font-size:64px;
+    box-shadow:0 0 0 8px rgba(255,255,255,.7);
+  }
+  .card.noimg .ph{display:flex}
+  .card .stroke{ /* nét cọ hồng */
+    position:absolute;left:-10%;right:-10%;bottom:34px;height:92px;z-index:2;
+    background:linear-gradient(90deg,#ff7aa5,#ff9ebb);
+    clip-path:polygon(0 25%,6% 8%,25% 14%,50% 4%,75% 14%,94% 6%,100% 24%,98% 80%,86% 94%,60% 86%,35% 96%,10% 88%,2% 78%);
+    opacity:.9;
+  }
+  .card .name{
+    position:absolute;left:0;right:0;bottom:48px;z-index:4;text-align:center;
+    font-family:'Pacifico',cursive;font-size:36px;color:var(--cream);
+    text-shadow:2px 2px 0 var(--red),-1px -1px 0 var(--red),2px -1px 0 var(--red),-1px 2px 0 var(--red),0 6px 10px rgba(0,0,0,.2);
+  }
+  .card .club{
+    position:absolute;left:0;right:0;bottom:8px;z-index:4;text-align:center;
+    font-family:'Quicksand';font-weight:700;font-size:17px;color:var(--red);
+  }
+  .card .deco{position:absolute;z-index:2;color:var(--red);opacity:.6;font-size:26px}
+  .card .d1{top:70px;left:12px}.card .d2{top:110px;right:14px}
+  .wish{
+    position:absolute;inset:0;z-index:6;background:rgba(228,55,75,.92);color:#fff;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:30px;font-size:18px;font-weight:600;line-height:1.6;
+    opacity:0;transition:.3s;
+  }
+  .card:hover .wish,.card.open .wish{opacity:1}
+
+  footer{position:relative;z-index:1;text-align:center;padding:20px;font-size:14px;opacity:.8}
+
+  /* ============ ĐĨA THAN (góc trái dưới) ============ */
+  #player{
+    position:fixed;left:16px;bottom:16px;z-index:50;width:210px;height:210px;
+    user-select:none;
+  }
+  .record{
+    position:absolute;left:0;bottom:0;width:190px;height:190px;border-radius:50%;
+    cursor:pointer;
+    background:
+      radial-gradient(circle,transparent 0 31%,rgba(255,255,255,.05) 31.5% 32%,transparent 32.5% 48%,rgba(255,255,255,.06) 48.5% 49%,transparent 49.5% 66%,rgba(255,255,255,.06) 66.5% 67%,transparent 67.5%),
+      conic-gradient(from 20deg,#1b1b1f,#3a3a42,#1b1b1f 25%,#34343b 50%,#1b1b1f 75%,#3a3a42,#1b1b1f);
+    box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 0 4px rgba(255,255,255,.7);
+    animation:spin 5s linear infinite;animation-play-state:paused;
+  }
+  #player.playing .record{animation-play-state:running}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .label{
+    position:absolute;inset:0;margin:auto;width:42%;height:42%;border-radius:50%;
+    background:linear-gradient(135deg,var(--red),var(--pink));
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    color:#fff;font-size:9px;font-weight:700;line-height:1.2;padding:12px;
+  }
+  .label::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#fff8;box-shadow:inset 0 0 0 2px #fff}
+  .label span{position:absolute;top:8px;font-size:8px;letter-spacing:1px}
+  .arm{
+    position:absolute;right:2px;top:2px;width:8px;height:108px;
+    background:linear-gradient(#fff,#ddd);border-radius:6px;
+    transform-origin:50% 8px;transform:rotate(-28deg);
+    transition:transform .8s ease;box-shadow:2px 2px 6px rgba(0,0,0,.3);
+    pointer-events:none;
+  }
+  .arm::before{content:"";position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff}
+  .arm::after{content:"";position:absolute;bottom:-8px;left:-3px;width:14px;height:20px;background:var(--red-dark);border-radius:3px}
+  #player.playing .arm{transform:rotate(-2deg)}
+  .controls{
+    position:absolute;left:200px;bottom:6px;white-space:nowrap;
+    background:#fff;border-radius:16px;padding:8px 12px;
+    box-shadow:0 6px 14px rgba(228,55,75,.3);font-size:12px;font-weight:700;
+    display:flex;align-items:center;gap:8px;
+  }
+  .controls button{
+    border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;color:#fff;font-size:13px;
+    background:linear-gradient(135deg,var(--red),var(--pink));
+  }
+  .controls small{display:block;font-weight:600;opacity:.7;font-size:11px}
+  @media(max-width:560px){
+    #player{transform:scale(.8);transform-origin:left bottom;left:6px;bottom:6px}
+    .controls{display:none}
+    body{padding-bottom:200px}
+  }
+</style>
+</head>
+
+<body>
+<div id="hearts"></div>
+
+<header>
+  <div class="torn"><h1>Happy Women's Day 8/3</h1></div>
+  <p class="sub">Gửi những người con gái tuyệt vời của <b>Friends With Badminton</b> 🏸</p>
+  <p class="tagline">Chúc các bạn nữ trong dự án của mình luôn luôn năng động và xinh đẹp nhé 💖</p>
+</header>
+
+<div class="tabs" id="tabs"></div>
+<p class="hint">👆 Bấm vào từng team để xem các thành viên nhé!</p>
+
+<main id="sections"></main>
+
+<footer>Made with 💗 by Friends With Badminton • 8/3</footer>
+
+<!-- ============ ĐĨA THAN ============ -->
+<div id="player">
+  <div class="record" id="record" title="Bấm để phát / dừng nhạc">
+    <div class="label"><span>♪ FWB</span><div id="labelText">Happy 8/3</div></div>
+  </div>
+  <div class="arm"></div>
+  <div class="controls">
+    <button id="playBtn">▶</button>
+    <div><div id="songName">Tên bài hát</div><small id="songArtist">Ca sĩ</small></div>
+  </div>
+  <audio id="audio" loop preload="auto"></audio>
+</div>
+
+<script>
+/* =====================================================================
+   ★★★ KHU VỰC BẠN TỰ CHỈNH ★★★
+   ===================================================================== */
+
+/* 1) NHẠC: bỏ file mp3 vào thư mục "music" rồi sửa đường dẫn ở đây */
+const SONG = {
+  file:   "music/song.mp3",
+  title:  "Pick Anh",
+  artist: "EMILY ft. Dangrangto",
+  label:  "Happy 8/3"          // chữ nhỏ ở giữa đĩa
+};
+
+/* 2) CÁC TEAM + THÀNH VIÊN
+   - Thêm thành viên: copy 1 dòng { ... }, dán thêm vào "members", nhớ có dấu phẩy.
+   - Xoá thành viên: xoá nguyên dòng { ... } đó.
+   - photo: bỏ ảnh vào thư mục "images", rồi ghi đường dẫn (ví dụ "images/khanh-linh.jpg").
+            Chưa có ảnh thì cứ để, web sẽ hiện chữ cái đầu thay thế.
+   - role: chức danh hiện ở trên cùng khung (vd: "Head Event", "Member").
+   - wish: lời chúc 8/3 (hiện khi rê chuột / chạm vào khung). Có thể để "" nếu không cần.
+   - Thêm team mới: copy cả 1 khối team ra thêm. */
+const TEAMS = [
+  {
+    id: "event",
+    label: "Team Event",
+    title: "🎀 Team Event",
+    members: [
+      {
+        name:  "Khánh Linh",
+        role:  "Head Event",
+        photo: "images/khanh-linh.jpg",
+        wish:  "Chúc chị Khánh Linh 8/3 thật vui, luôn xinh đẹp và dẫn dắt Team Event toả sáng nha! 💖"
+      }
+      // ← thêm thành viên Team Event ở đây, ví dụ:
+      // , { name: "Tên bạn", role: "Member", photo: "images/ten-ban.jpg", wish: "Lời chúc..." }
+    ]
+  },
+  {
+    id: "media",
+    label: "Team Media",
+    title: "📸 Team Media",
+    members: [
+      { 
+        name: "Anh Thư", 
+        role: "Head Media", 
+        photo: "images/ten.jpg", wish: "..." }
+    ]
+  },
+  {
+    id: "athlete",
+    label: "Team Athlete",
+    title: "🏸 Team Athlete",
+    members: [
+      // { name: "Tên", role: "Head Athlete", photo: "images/ten.jpg", wish: "..." }
+    ]
+  }
+];
+
+const CLUB_NAME = "Friends With Badminton";
+
+/* =====================================================================
+   PHẦN DƯỚI LÀ CODE CHẠY WEB – thường không cần sửa
+   ===================================================================== */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function memberCard(m){
+  const initial = esc((m.name || "?").trim().split(/\s+/).pop().charAt(0).toUpperCase());
+  const img = m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" onerror="this.closest('.card').classList.add('noimg');this.remove()">` : "";
+  return `
+  <div class="card ${m.photo ? "" : "noimg"}" onclick="this.classList.toggle('open')">
+    <div class="role">${esc(m.role)}</div>
+    <span class="deco d1">♡</span><span class="deco d2">♡</span>
+    <div class="photo">${img}<div class="ph">${initial}</div></div>
+    <div class="stroke"></div>
+    <div class="name">${esc(m.name)}</div>
+    <div class="club">✦ ${esc(CLUB_NAME)} ✦</div>
+    ${m.wish ? `<div class="wish">${esc(m.wish)}</div>` : ""}
+  </div>`;
+}
+
+const tabsEl = document.getElementById("tabs");
+const secEl  = document.getElementById("sections");
+
+TEAMS.forEach((t, i) => {
+  tabsEl.insertAdjacentHTML("beforeend", `<button class="tab" data-id="${t.id}">${esc(t.label)}</button>`);
+  secEl.insertAdjacentHTML("beforeend", `
+    <section class="section" id="sec-${t.id}">
+      <h2 class="team-title">${esc(t.title)}</h2>
+      ${t.members.length
+        ? `<div class="grid">${t.members.map(memberCard).join("")}</div>`
+        : `<div class="empty">Team này sắp có thành viên rồi, đợi xíu nha 💗</div>`}
+    </section>`);
+});
+
+tabsEl.addEventListener("click", e => {
+  const btn = e.target.closest(".tab"); if(!btn) return;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll(".section").forEach(s => s.classList.toggle("show", s.id === "sec-" + btn.dataset.id));
+  document.getElementById("sec-" + btn.dataset.id).scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* tim rơi */
+const hearts = document.getElementById("hearts");
+["💗","❤️","💖","🌸","💕"].forEach(()=>{});
+for(let i=0;i<22;i++){
+  const h = document.createElement("span");
+  h.className = "heart";
+  h.textContent = ["💗","❤️","💖","🌸","💕"][i % 5];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (14 + Math.random()*20) + "px";
+  h.style.animationDuration = (9 + Math.random()*10) + "s";
+  h.style.animationDelay = (-Math.random()*15) + "s";
+  hearts.appendChild(h);
+}
+
+/* nhạc + đĩa than */
+const audio = document.getElementById("audio");
+const player = document.getElementById("player");
+const playBtn = document.getElementById("playBtn");
+audio.src = SONG.file;
+document.getElementById("songName").textContent = SONG.title;
+document.getElementById("songArtist").textContent = SONG.artist;
+document.getElementById("labelText").textContent = SONG.label;
+
+function setPlaying(on){
+  player.classList.toggle("playing", on);
+  playBtn.textContent = on ? "⏸" : "▶";
+}
+function toggleMusic(){
+  if(audio.paused){ audio.play().then(()=>setPlaying(true)).catch(()=>{ alert("Chưa tìm thấy file nhạc. Hãy bỏ file mp3 vào thư mục music/ và đặt tên là song.mp3 nhé!"); }); }
+  else { audio.pause(); setPlaying(false); }
+}
+document.getElementById("record").addEventListener("click", toggleMusic);
+playBtn.addEventListener("click", toggleMusic);
+
+/* trình duyệt chặn tự phát nhạc → phát ở lần chạm đầu tiên */
+function firstTouch(){
+  if(audio.paused) audio.play().then(()=>setPlaying(true)).catch(()=>{});
+  window.removeEventListener("pointerdown", firstTouch);
+}
+window.addEventListener("pointerdown", firstTouch);
+audio.addEventListener("error", ()=>{ /* chưa có file nhạc thì im lặng */ });
+</script>
+</body>
+</html>
